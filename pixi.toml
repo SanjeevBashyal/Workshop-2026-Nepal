@@ -124,6 +124,11 @@ cmd = 'bash "$PIXI_PROJECT_ROOT/tools/update.sh"'
 qgis = { version = "==4.2.3", build = "py313h07e87ee_1" }
 libprotobuf = { version = "==7.35.1", build = "h1a71995_3" }
 
+[target.osx.dependencies]
+# QGIS 4.2.3's macOS builds link libdraco.9 (draco 1.5.7) without declaring it; libpdal-draco
+# builds since 2026-11-17 pull draco 1.5.9 (libdraco.11) and QGIS then fails to start.
+draco = "1.5.7.*"
+
 [target.win-64.tasks.qgis]
 description = "Open QGIS with the workshop profile and mHM plugin."
 # keeps other Python installations on PATH away from QGIS, see tools/start_qgis.py
