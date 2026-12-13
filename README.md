@@ -10,14 +10,14 @@ software and may take a while. If you get stuck, let us know—we are happy to h
 
 ### 1. Download the workshop folder
 
-[Download the ZIP](https://github.com/mhm-ufz/Workshop-2026/archive/refs/heads/main.zip),
+[Download the ZIP](https://github.com/SanjeevBashyal/Workshop-2026-Nepal/archive/refs/heads/Workshop-2026-Nepal.zip),
 extract it, and rename the extracted folder to `mhm-workshop`.
 On Windows, right-click the ZIP in **File Explorer** and choose **Extract All…**.
 
 If you prefer Git, clone it instead:
 
 ```bash
-git clone https://github.com/mhm-ufz/Workshop-2026.git mhm-workshop
+git clone -b Workshop-2026-Nepal https://github.com/SanjeevBashyal/Workshop-2026-Nepal.git mhm-workshop
 ```
 
 We **strongly recommend using the paths below**: put `mhm-workshop` at the
@@ -112,7 +112,8 @@ close and reopen the workshop folder in Pixi GUI.
 The update downloads the latest workshop version and replaces `pixi.toml`,
 `README.md` and the `tools` folder, then updates the software and the mHM
 plugin. Your `test_domain` folder, results and QGIS settings are kept.
-A Git clone is updated with `git pull --ff-only` instead.
+A Git clone is updated with `git pull --ff-only` from the `Workshop-2026-Nepal`
+branch instead.
 
 ### Updating by hand
 

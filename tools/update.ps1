@@ -5,14 +5,16 @@
 .DESCRIPTION
     Run it with:  pixi run update
 
-    Downloads the main branch ZIP and runs its setup.ps1 -Update on this folder,
-    which keeps test_domain\ and the QGIS profile settings. A Git clone is
-    updated with git pull --ff-only instead.
+    Downloads the Workshop-2026-Nepal branch ZIP and runs its setup.ps1 -Update on
+    this folder, which keeps test_domain\ and the QGIS profile settings. A Git
+    clone is updated with git pull --ff-only from that branch instead.
 #>
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'   # the progress bar makes downloads very slow
 
-$Url = if ($env:WORKSHOP_ZIP_URL) { $env:WORKSHOP_ZIP_URL } else { 'https://github.com/mhm-ufz/Workshop-2026/archive/refs/heads/main.zip' }
+$Repo = 'https://github.com/SanjeevBashyal/Workshop-2026-Nepal'
+$Branch = 'Workshop-2026-Nepal'
+$Url = if ($env:WORKSHOP_ZIP_URL) { $env:WORKSHOP_ZIP_URL } else { "$Repo/archive/refs/heads/$Branch.zip" }
 $Root = Split-Path -Parent $PSScriptRoot
 
 function Info($Message) { Write-Host '==> ' -ForegroundColor Cyan -NoNewline; Write-Host $Message }
@@ -27,7 +29,7 @@ if ($Running.Count -gt 0) {
 
 if (Test-Path -LiteralPath (Join-Path $Root '.git')) {
     Info 'Git clone found, pulling the latest changes ...'
-    & git -C $Root pull --ff-only
+    & git -C $Root pull --ff-only $Repo $Branch
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Root 'setup.ps1') -Update -InstallDir $Root
     exit $LASTEXITCODE

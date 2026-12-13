@@ -2,20 +2,22 @@
 # Update this workshop folder to the latest version on GitHub (Linux and macOS).
 # Run it with:  pixi run update
 #
-# Downloads the main branch ZIP and runs its setup.sh --update on this folder,
-# which keeps test_domain/ and the QGIS profile settings. A Git clone is
-# updated with git pull --ff-only instead.
+# Downloads the Workshop-2026-Nepal branch ZIP and runs its setup.sh --update on
+# this folder, which keeps test_domain/ and the QGIS profile settings. A Git
+# clone is updated with git pull --ff-only from that branch instead.
 
 # setup.sh overwrites this file while it runs, so bash must read it in full first.
 {
 set -euo pipefail
 
-URL="${WORKSHOP_ZIP_URL:-https://github.com/mhm-ufz/Workshop-2026/archive/refs/heads/main.zip}"
+REPO="https://github.com/SanjeevBashyal/Workshop-2026-Nepal"
+BRANCH="Workshop-2026-Nepal"
+URL="${WORKSHOP_ZIP_URL:-$REPO/archive/refs/heads/$BRANCH.zip}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 if [ -d "$ROOT/.git" ]; then
   printf '\033[1;34m==>\033[0m %s\n' "Git clone found, pulling the latest changes ..."
-  git -C "$ROOT" pull --ff-only
+  git -C "$ROOT" pull --ff-only "$REPO" "$BRANCH"
   bash "$ROOT/setup.sh" --update --install-dir "$ROOT"
   exit
 fi
