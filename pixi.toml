@@ -23,6 +23,9 @@ qgis = "4.2.*"
 # Share QGIS's conda-forge Qt stack with ncv; avoid PyPI's bundled Qt libraries.
 pyqt6 = "*"
 numpy = "2.*"
+# easy-mpl (via mhm_tools) has a wheel only in 0.21.5, which needs matplotlib<3.11;
+# older versions are sdist-only and must be built while locking (uv lock timeout on Windows).
+matplotlib-base = "<3.11"
 scipy = "*"
 xarray = "*"
 rioxarray = "*"
