@@ -22,6 +22,16 @@ python = "3.13.*"
 qgis = "4.2.*"
 # Share QGIS's conda-forge Qt stack with ncv; avoid PyPI's bundled Qt libraries.
 pyqt6 = "*"
+# geodaten needs PySide6: take it from conda-forge so it shares QGIS's Qt
+# instead of the PyPI wheel with its own bundled Qt libraries.
+pyside6 = "*"
+# geodaten's dependencies, resolved here so the conda solve picks versions
+# that also satisfy geodaten's PyPI requirements (e.g. its boto3 cap).
+boto3 = "<1.43.118"
+earthaccess = ">=0.18"
+zarr = ">=3,<4"
+textual = ">=1,<9"
+remotezip = ">=0.12"
 numpy = "2.*"
 # easy-mpl (via mhm_tools) has a wheel only in 0.21.5, which needs matplotlib<3.11;
 # older versions are sdist-only and must be built while locking (uv lock timeout on Windows).
@@ -52,6 +62,8 @@ mhm = "*"
 mhm_tools = { path = "tools/mhm_tools-0.3.2-py3-none-any.whl" }   # 0.3.2 is not on PyPI yet
 nml-tools = { path = "tools/nml_tools-0.6.1-py3-none-any.whl" }   # 0.6.1 is not on PyPI yet
 ncv = "*"
+# Pinned commit from GitHub; a ZIP URL needs no git on participants' machines.
+geodaten = { url = "https://github.com/SanjeevBashyal/geodaten/archive/c03c312d29cb0dbad37ebfbaf99857ddd5d113c1.zip" }
 
 [activation.env]
 PYTHONNOUSERSITE = "1"   # ignore ~/.local packages
@@ -70,13 +82,13 @@ cmd = "python -m mhm_tools tui"
 
 [tasks.mhm]
 description = "Run mHM with the selected namelists and domain (defaults to the bundled test domain)."
-cmd = 'python -m mhm -n "{{ nml }}" -p "{{ parameter }}" -o "{{ mhm_output }}" -r "{{ mrm_output }}" "{{ cwd }}"'
+cmd = 'python -m mhm -n "{{ nml }}" -p "{{ parameter }}" -o "{{ mhm_output }}" -r "{{ mrm_output }}" "{{ folder }}"'
 args = [
   { arg = "nml", default = "mhm.nml" },                   # mHM configuration namelist
   { arg = "parameter", default = "mhm_parameter.nml" },   # mHM parameter namelist
   { arg = "mhm_output", default = "mhm_outputs.nml" },    # mHM output namelist
   { arg = "mrm_output", default = "mrm_outputs.nml" },    # mRM output namelist
-  { arg = "cwd", default = "test_domain" },               # domain working directory
+  { arg = "folder", default = "test_domain" },               # domain working directory
 ]
 
 [tasks.ncdump]
@@ -91,6 +103,12 @@ args = [
 description = "View a NetCDF file in ncv (defaults to the test domain's mRM output)."
 cmd = 'python -m ncv "{{ file }}"'
 args = [{ arg = "file", default = "test_domain/output_b1/mRM_Fluxes_States.nc" }]
+
+[tasks.geodaten]
+description = "Open the geodaten GUI to download geospatial data."
+cmd = "geodaten-gui"
+# qtpy would pick PyQt6 first; geodaten is built for PySide6.
+env = { QT_API = "pyside6" }
 
 [tasks.update]
 description = "Update to the latest workshop version from GitHub. Close QGIS and the viewer first."
