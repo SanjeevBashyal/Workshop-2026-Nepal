@@ -51,6 +51,9 @@ def check_installation():
     if not Path("test_domain/NOTICE.md").is_file():
         raise RuntimeError("The test-domain notice was not copied")
     subprocess.run(["geodaten", "doctor"], check=True, timeout=120)
+    # Load geodaten's GUI on PySide6, as the geodaten task does (shares QGIS's Qt).
+    subprocess.run([sys.executable, "-c", "import geodaten.gui.app"],
+                   env={**os.environ, "QT_API": "pyside6"}, check=True, timeout=120)
 
     # Test the public task and its default domain, not just an import of mhm.
     subprocess.run(["pixi", "run", "mhm"], check=True, timeout=300)

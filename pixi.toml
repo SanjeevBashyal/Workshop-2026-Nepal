@@ -32,6 +32,10 @@ earthaccess = ">=0.18"
 zarr = ">=3,<4"
 textual = ">=1,<9"
 remotezip = ">=0.12"
+# From PyPI it needs varint, which is sdist-only and would be built while locking.
+py-multihash = ">=3,<4"
+# Needed by globus-sdk (via intake-esgf); PyPI has no macOS Intel wheel, only a Rust sdist.
+cryptography = "*"
 numpy = "2.*"
 # easy-mpl (via mhm_tools) has a wheel only in 0.21.5, which needs matplotlib<3.11;
 # older versions are sdist-only and must be built while locking (uv lock timeout on Windows).
@@ -62,8 +66,7 @@ mhm = "*"
 mhm_tools = { path = "tools/mhm_tools-0.3.2-py3-none-any.whl" }   # 0.3.2 is not on PyPI yet
 nml-tools = { path = "tools/nml_tools-0.6.1-py3-none-any.whl" }   # 0.6.1 is not on PyPI yet
 ncv = "*"
-# Pinned commit from GitHub; a ZIP URL needs no git on participants' machines.
-geodaten = { url = "https://github.com/SanjeevBashyal/geodaten/archive/c03c312d29cb0dbad37ebfbaf99857ddd5d113c1.zip" }
+geodaten = "==0.4.2"
 
 [activation.env]
 PYTHONNOUSERSITE = "1"   # ignore ~/.local packages
@@ -88,7 +91,7 @@ args = [
   { arg = "parameter", default = "mhm_parameter.nml" },   # mHM parameter namelist
   { arg = "mhm_output", default = "mhm_outputs.nml" },    # mHM output namelist
   { arg = "mrm_output", default = "mrm_outputs.nml" },    # mRM output namelist
-  { arg = "folder", default = "test_domain" },               # domain working directory
+  { arg = "folder", default = "test_domain" },            # domain working directory
 ]
 
 [tasks.ncdump]
@@ -106,7 +109,8 @@ args = [{ arg = "file", default = "test_domain/output_b1/mRM_Fluxes_States.nc" }
 
 [tasks.geodaten]
 description = "Open the geodaten GUI to download geospatial data."
-cmd = "geodaten-gui"
+# Not the geodaten-gui launcher: on Windows it runs without a console and hides errors.
+cmd = "python -m geodaten gui"
 # qtpy would pick PyQt6 first; geodaten is built for PySide6.
 env = { QT_API = "pyside6" }
 
