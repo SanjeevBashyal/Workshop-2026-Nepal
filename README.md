@@ -66,6 +66,7 @@ You can return to Pixi GUI throughout the workshop to launch the tools.
 
 | Task | What it does |
 |------|--------------|
+| `geodaten` | Download spatial and temporal subsets of global geospatial datasets. |
 | `mhm` | Run mHM; starts with the included test domain. |
 | `ncdump` | Print a NetCDF file's header to inspect its variables and dimensions. |
 | `qgis` | Open QGIS with the workshop's mHM plugin enabled. |

@@ -50,6 +50,7 @@ def check_installation():
         raise RuntimeError("The mHM QGIS plugin was not enabled")
     if not Path("test_domain/NOTICE.md").is_file():
         raise RuntimeError("The test-domain notice was not copied")
+    subprocess.run(["geodaten", "doctor"], check=True, timeout=120)
 
     # Test the public task and its default domain, not just an import of mhm.
     subprocess.run(["pixi", "run", "mhm"], check=True, timeout=300)
