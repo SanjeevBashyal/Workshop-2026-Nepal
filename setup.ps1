@@ -89,7 +89,7 @@ if (Test-Path -LiteralPath $InstallDir) {
     # never write into a folder with other content, unless it is a previous installation
     $Manifest = Join-Path $InstallDir 'pixi.toml'
     $Previous = (Test-Path -LiteralPath $Manifest) -and
-                (Select-String -LiteralPath $Manifest -Pattern '^name = "(mHM Workshop 2026|mhm-workshop)"' -Quiet)
+                (Select-String -LiteralPath $Manifest -Pattern '^name = "(mHM Workshop Nepal 2026|mHM Workshop 2026|mhm-workshop)"' -Quiet)
     if (-not $Previous -and @(Get-ChildItem -LiteralPath $InstallDir -Force).Count -gt 0) {
         Fail "$InstallDir is not empty and holds no previous workshop installation. Choose a new or empty folder."
     }

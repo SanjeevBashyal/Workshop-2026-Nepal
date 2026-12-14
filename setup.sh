@@ -74,12 +74,12 @@ not_in_nextcloud() {
 }
 not_in_nextcloud "$INSTALL_DIR"
 [ ! -e "$INSTALL_DIR" ] || [ -d "$INSTALL_DIR" ] || fail "$INSTALL_DIR is a file, not a folder"
-if $UPDATE && ! grep -Eqs '^name = "(mHM Workshop 2026|mhm-workshop)"' "$INSTALL_DIR/pixi.toml"; then
+if $UPDATE && ! grep -Eqs '^name = "(mHM Workshop Nepal 2026|mHM Workshop 2026|mhm-workshop)"' "$INSTALL_DIR/pixi.toml"; then
   fail "No workshop installation found in $INSTALL_DIR. Run setup without --update first, or choose the existing installation with --install-dir."
 fi
 # never write into a folder with other content, unless it is a previous installation
 if [ -d "$INSTALL_DIR" ] && [ -n "$(ls -A "$INSTALL_DIR")" ] \
-   && ! grep -Eqs '^name = "(mHM Workshop 2026|mhm-workshop)"' "$INSTALL_DIR/pixi.toml"; then
+   && ! grep -Eqs '^name = "(mHM Workshop Nepal 2026|mHM Workshop 2026|mhm-workshop)"' "$INSTALL_DIR/pixi.toml"; then
   fail "$INSTALL_DIR is not empty and holds no previous workshop installation. Choose a new or empty folder."
 fi
 
