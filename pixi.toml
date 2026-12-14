@@ -71,19 +71,7 @@ geodaten = "==0.4.2"
 [activation.env]
 PYTHONNOUSERSITE = "1"   # ignore ~/.local packages
 
-[tasks.qgis]
-description = "Open QGIS with the workshop profile and mHM plugin."
-cmd = 'qgis --profiles-path "$PIXI_PROJECT_ROOT/qgis-profiles" --profile workshop'
-
-[tasks.shell]
-description = "Open Prefix's shell with the workshop environment active."
-cmd = "shell"
-
-[tasks.mhm-tools]
-description = "Open the mHM Tools terminal interface."
-cmd = "python -m mhm_tools tui"
-
-[tasks.mhm]
+[tasks.01-mhm]
 description = "Run mHM with the selected namelists and domain (defaults to the bundled test domain)."
 cmd = 'python -m mhm -n "{{ nml }}" -p "{{ parameter }}" -o "{{ mhm_output }}" -r "{{ mrm_output }}" "{{ folder }}"'
 args = [
@@ -94,7 +82,7 @@ args = [
   { arg = "folder", default = "test_domain" },            # domain working directory
 ]
 
-[tasks.ncdump]
+[tasks.02-ncdump]
 description = "Inspect a NetCDF file (defaults to the test domain's mRM output header)."
 cmd = 'ncdump {{ args }} "{{ file }}"'
 args = [
@@ -102,19 +90,55 @@ args = [
   { arg = "file", default = "test_domain/output_b1/mRM_Fluxes_States.nc" },
 ]
 
-[tasks.view]
+[tasks.03-view]
 description = "View a NetCDF file in ncv (defaults to the test domain's mRM output)."
 cmd = 'python -m ncv "{{ file }}"'
 args = [{ arg = "file", default = "test_domain/output_b1/mRM_Fluxes_States.nc" }]
 
-[tasks.geodaten]
+[tasks.04-qgis]
+description = "Open QGIS with the workshop profile and mHM plugin."
+cmd = 'qgis --profiles-path "$PIXI_PROJECT_ROOT/qgis-profiles" --profile workshop'
+
+[tasks.05-mhm-tools]
+description = "Open the mHM Tools terminal interface."
+cmd = "python -m mhm_tools tui"
+
+[tasks.06-mhm-tools-latlon]
+description = "Create latlon.nc from Level-0, Level-1, and Level-11 grid information."
+cmd = 'python -m mhm_tools latlon --level0 "{{ level0 }}" --level1 "{{ level1 }}" --level11 "{{ level11 }}" --crs "{{ crs }}" --output-file "{{ output_file }}"'
+args = [
+  { arg = "level0", default = "test_domain/input/morph/dem.asc" },
+  { arg = "level1", default = "24000" },
+  { arg = "level11", default = "24000" },
+  { arg = "crs", default = "epsg:4326" },
+  { arg = "output_file", default = "test_domain/input/latlon/latlon.nc" },
+]
+
+[tasks.07-mhm-tools-hydrograph]
+description = "Create hydrograph plots from mHM/mRM discharge output."
+cmd = 'python -m mhm_tools hydrograph --input-dir "{{ input_dir }}" --output-file "{{ output_file }}" --title "{{ title }}" --plots "{{ plots }}" --precipitation-file "{{ precipitation_file }}" --input-name "{{ input_name }}" {{ show }}'
+args = [
+  { arg = "input_dir", default = "test_domain/output_b1" },
+  { arg = "output_file", default = "test_domain/output_b1/hydrograph.pdf" },
+  { arg = "title", default = "test_domain" },
+  { arg = "plots", default = "tyspc" },
+  { arg = "precipitation_file", default = "test_domain/input/meteo/pre/pre.nc" },
+  { arg = "input_name", default = "mHM" },
+  { arg = "show", default = "--show" },
+]
+
+[tasks.08-geodaten]
 description = "Open the geodaten GUI to download geospatial data."
 # Not the geodaten-gui launcher: on Windows it runs without a console and hides errors.
 cmd = "python -m geodaten gui"
 # qtpy would pick PyQt6 first; geodaten is built for PySide6.
 env = { QT_API = "pyside6" }
 
-[tasks.update]
+[tasks.09-shell]
+description = "Open Prefix's shell with the workshop environment active."
+cmd = "shell"
+
+[tasks.10-update]
 description = "Update to the latest workshop version from GitHub. Close QGIS and the viewer first."
 cmd = 'bash "$PIXI_PROJECT_ROOT/tools/update.sh"'
 
@@ -129,17 +153,17 @@ libprotobuf = { version = "==7.35.1", build = "h1a71995_3" }
 # builds since 2026-11-17 pull draco 1.5.9 (libdraco.11) and QGIS then fails to start.
 draco = "1.5.7.*"
 
-[target.win-64.tasks.qgis]
+[target.win-64.tasks.04-qgis]
 description = "Open QGIS with the workshop profile and mHM plugin."
 # keeps other Python installations on PATH away from QGIS, see tools/start_qgis.py
 cmd = 'python -I "$PIXI_PROJECT_ROOT/tools/start_qgis.py" --profiles-path "$PIXI_PROJECT_ROOT/qgis-profiles" --profile workshop'
 
-[target.win-64.tasks.mhm-tools]
+[target.win-64.tasks.05-mhm-tools]
 description = "Open the mHM Tools terminal interface."
 # Keep the Pixi GUI terminal open during Trogon's process handoff.
 cmd = 'shell -c "python -m mhm_tools tui" --interact'
 
-[target.win-64.tasks.update]
+[target.win-64.tasks.10-update]
 description = "Update to the latest workshop version from GitHub. Close QGIS and the viewer first."
 # Windows PowerShell, not Python from the environment: Windows locks the files of running programs
 cmd = 'powershell -NoProfile -ExecutionPolicy Bypass -File "$PIXI_PROJECT_ROOT/tools/update.ps1"'
