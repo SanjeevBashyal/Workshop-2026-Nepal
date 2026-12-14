@@ -147,6 +147,14 @@ cmd = 'bash "$PIXI_PROJECT_ROOT/tools/update.sh"'
 # Protobuf build _4 uses lts_20260817 despite the unchanged version number.
 qgis = { version = "==4.2.3", build = "py313h07e87ee_1" }
 libprotobuf = { version = "==7.35.1", build = "h1a71995_3" }
+# QGIS needs ffmpeg (via qt6-multimedia). Its CUDA builds (build numbers 400+) refuse to
+# install next to an older NVIDIA driver (e.g. __cuda=11.6 vs. __cuda >=12.8), so take
+# the GPL build without CUDA (100-199). Machines without an NVIDIA GPU are unaffected either way.
+ffmpeg = { version = "*", build = "gpl_*", build-number = "<200" }
+
+[target.linux-64.dependencies]
+# Same as for win-64: avoid ffmpeg's CUDA builds.
+ffmpeg = { version = "*", build = "gpl_*", build-number = "<200" }
 
 [target.osx.dependencies]
 # QGIS 4.2.3's macOS builds link libdraco.9 (draco 1.5.7) without declaring it; libpdal-draco
