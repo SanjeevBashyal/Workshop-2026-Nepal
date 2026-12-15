@@ -110,7 +110,7 @@ args = [
   { arg = "level0", default = "test_domain/input/morph/dem.asc" },
   { arg = "level1", default = "24000" },
   { arg = "level11", default = "24000" },
-  { arg = "crs", default = "epsg:4326" },
+  { arg = "crs", default = "espg:3035" },
   { arg = "output_file", default = "test_domain/input/latlon/latlon.nc" },
 ]
 
