@@ -38,6 +38,16 @@ cd C:\mhm-workshop
 powershell -ExecutionPolicy Bypass -File setup.ps1
 ```
 
+On Windows on ARM (for example Windows in Parallels on an Apple Silicon Mac),
+setup installs the x64 software, which Windows 11 runs through its built-in
+emulation. Windows 10 on ARM is not supported.
+
+If Windows reports that *an Application Control policy has blocked this file*,
+Smart App Control is blocking the workshop programs. Turn it off in
+**Windows Security → App & browser control → Smart App Control settings → Off**
+and run setup again. On a computer managed by your organization, ask its IT
+department to allow the programs in the workshop folder.
+
 **Linux and macOS:** open **Terminal** and run:
 
 ```bash
