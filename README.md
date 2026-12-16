@@ -68,28 +68,31 @@ In Pixi GUI, open the workshop folder (`C:\mhm-workshop` on Windows or
 
 ![Pixi GUI showing the mHM Workshop 2026 workspace and its tasks](tools/GUI.png)
 
-Click the **play button next to `mhm`** for a first test run. When it finishes,
-run **`view`** to explore the results. The default settings are ready to use.
+Click the **play button next to `01-mhm`** for a first test run. When it finishes,
+run **`03-view`** to explore the results. The default settings are ready to use.
 You can return to Pixi GUI throughout the workshop to launch the tools.
 
 ## Your workshop tools
 
 | Task | What it does |
 |------|--------------|
-| `geodaten` | Download spatial and temporal subsets of global geospatial datasets. |
-| `mhm` | Run mHM; starts with the included test domain. |
-| `ncdump` | Print a NetCDF file's header to inspect its variables and dimensions. |
-| `qgis` | Open QGIS with the workshop's mHM plugin enabled. |
-| `shell` | Open a terminal with the workshop tools available. |
-| `update` | Update the workshop software to the latest version (see [Updating](#updating)). |
-| `view` | Open a NetCDF file in the graphical viewer. |
+| `01-mhm` | Run mHM; starts with the included test domain. |
+| `02-ncdump` | Print a NetCDF file's header to inspect its variables and dimensions. |
+| `03-view` | Open a NetCDF file in the graphical viewer. |
+| `04-qgis` | Open QGIS with the workshop's mHM plugin enabled. |
+| `05-mhm-tools` | Open the mHM Tools terminal interface. |
+| `06-mhm-tools-latlon` | Create `latlon.nc` from the Level-0, Level-1 and Level-11 grids. |
+| `07-mhm-tools-hydrograph` | Plot hydrographs from mHM/mRM discharge output. |
+| `08-geodaten` | Download spatial and temporal subsets of global geospatial datasets. |
+| `09-shell` | Open a terminal with the workshop tools available. |
+| `10-update` | Update the workshop software to the latest version (see [Updating](#updating)). |
 
-The pencil button lets you change a task's inputs. Run `mhm` first to create
-the default output used by `view` and `ncdump`. Results are saved in
+The pencil button lets you change a task's inputs. Run `01-mhm` first to create
+the default output used by `03-view` and `02-ncdump`. Results are saved in
 `test_domain/output_b1/`. The exercise data for the workshop will be provided
 separately.
 
-Please start QGIS through this workspace's **`qgis` task**, so it uses the
+Please start QGIS through this workspace's **`04-qgis` task**, so it uses the
 workshop environment and plugin.
 
 ## Editing files
@@ -107,18 +110,18 @@ workshop folder with `cd C:\mhm-workshop` (Linux/macOS: `cd ~/mhm-workshop`).
 Then run a task by name, for example:
 
 ```text
-pixi run mhm
-pixi run view
-pixi run qgis
+pixi run 01-mhm
+pixi run 03-view
+pixi run 04-qgis
 ```
 
 ## Updating
 
 If we ask you to update, close QGIS, the viewer and any workshop terminal.
-Then click the **play button next to `update`** in Pixi GUI (or run
-`pixi run update` in the workshop folder). Wait until you see
-**Update complete**. If Pixi GUI does not show the new tasks afterwards,
-close and reopen the workshop folder in Pixi GUI.
+Then click the **play button next to `10-update`** (called `update` in older
+installs) in Pixi GUI, or run `pixi run 10-update` in the workshop folder.
+Wait until you see **Update complete**. If Pixi GUI does not show the new
+tasks afterwards, close and reopen the workshop folder in Pixi GUI.
 
 The update downloads the latest workshop version and replaces `pixi.toml`,
 `README.md` and the `tools` folder, then updates the software and the mHM
@@ -128,7 +131,7 @@ branch instead.
 
 ### Updating by hand
 
-Use this if your workshop folder has no `update` task yet, or if the `update`
+Use this if your workshop folder has no update task yet, or if the update
 task fails. Close the workshop tools first. For a Git clone, run
 `git pull --ff-only` in the workshop folder, then rerun the setup command above
 with `--update` (Windows: `-Update`).

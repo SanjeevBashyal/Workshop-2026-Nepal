@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Update this workshop folder to the latest version on GitHub (Linux and macOS).
-# Run it with:  pixi run update
+# Run it with:  pixi run 10-update
 #
 # Downloads the Workshop-2026-Nepal branch ZIP and runs its setup.sh --update on
 # this folder, which keeps test_domain/ and the QGIS profile settings. A Git

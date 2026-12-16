@@ -87,7 +87,7 @@ jobs:
         working-directory: ${{ env.WORKSHOP_DIR }}
         env:
           WORKSHOP_ZIP_URL: https://github.com/${{ github.repository }}/archive/${{ github.sha }}.zip
-        run: pixi run update
+        run: pixi run 10-update
 
       - name: Check updated installation and preserved files
         shell: bash

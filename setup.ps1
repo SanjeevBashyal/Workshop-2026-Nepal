@@ -17,7 +17,7 @@
 
     Start QGIS later with:
         cd <InstallDir>
-        pixi run qgis
+        pixi run 04-qgis
 
 .PARAMETER InstallDir
     Folder to install into (default: current directory, "."). Its path must not contain "Nextcloud",
@@ -155,10 +155,10 @@ try {
             if ($LASTEXITCODE -eq 0) {
                 Info 'Pixi GUI installed. Start it with: pixi-gui'
             } else {
-                Warn 'Pixi GUI could not be installed. Check the errors above. Continuing with workshop setup; use pixi run qgis to start QGIS.'
+                Warn 'Pixi GUI could not be installed. Check the errors above. Continuing with workshop setup; use pixi run 04-qgis to start QGIS.'
             }
         } catch {
-            Warn "Pixi GUI could not be installed: $($_.Exception.Message). Continuing with workshop setup; use pixi run qgis to start QGIS."
+            Warn "Pixi GUI could not be installed: $($_.Exception.Message). Continuing with workshop setup; use pixi run 04-qgis to start QGIS."
         }
     }
 
@@ -270,11 +270,11 @@ try {
         $PixiBin = (Get-Command pixi).Source
         $AppName = 'QGIS mHM Workshop'
         $LinkPath = Join-Path ([Environment]::GetFolderPath('Programs')) "$AppName.lnk"
-        # A Start menu shortcut that runs "pixi run qgis" in the installation folder.
+        # A Start menu shortcut that runs "pixi run 04-qgis" in the installation folder.
         # Its console window starts minimized and closes together with QGIS.
         $Link = (New-Object -ComObject WScript.Shell).CreateShortcut($LinkPath)
         $Link.TargetPath = $PixiBin
-        $Link.Arguments = 'run qgis'
+        $Link.Arguments = 'run 04-qgis'
         $Link.WorkingDirectory = $InstallDir
         $Link.WindowStyle = 7   # minimized
         $Link.Description = 'QGIS with the mHM plugin from the workshop environment'
@@ -284,14 +284,14 @@ try {
     }
 
     if ($Update) {
-        Info "Update complete. Start QGIS with:  cd `"$InstallDir`"; pixi run qgis"
+        Info "Update complete. Start QGIS with:  cd `"$InstallDir`"; pixi run 04-qgis"
     } else {
-        Info "Setup complete. Start QGIS with:  cd `"$InstallDir`"; pixi run qgis"
+        Info "Setup complete. Start QGIS with:  cd `"$InstallDir`"; pixi run 04-qgis"
     }
     if ($PixiInstalled) { Warn "pixi was just installed. Open a new terminal window before running 'pixi' yourself." }
 
     if ($Start) {
-        & pixi run qgis
+        & pixi run 04-qgis
         exit $LASTEXITCODE
     }
 } finally {

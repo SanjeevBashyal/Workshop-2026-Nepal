@@ -56,15 +56,15 @@ def check_installation():
                    env={**os.environ, "QT_API": "pyside6"}, check=True, timeout=120)
 
     # Test the public task and its default domain, not just an import of mhm.
-    subprocess.run(["pixi", "run", "mhm"], check=True, timeout=300)
+    subprocess.run(["pixi", "run", "01-mhm"], check=True, timeout=300)
     with xr.open_dataset(OUTPUT) as dataset:
         if not dataset.data_vars or not all(size > 0 for size in dataset.sizes.values()):
             raise RuntimeError("The test run produced an empty mRM output")
         dataset.load()  # Also exercise the installed NetCDF libraries.
     print(f"mHM produced readable output: {OUTPUT}", flush=True)
-    subprocess.run(["pixi", "run", "ncdump"], check=True, timeout=30)
+    subprocess.run(["pixi", "run", "02-ncdump"], check=True, timeout=30)
 
-    # Run the actual qgis task (including the Windows launcher and DLL loading).
+    # Run the actual 04-qgis task (including the Windows launcher and DLL loading).
     # The in-app script reports success only after checking the enabled plugin.
     report = Path(".ci-qgis-result.json").resolve()
     report.unlink(missing_ok=True)
@@ -74,7 +74,7 @@ def check_installation():
     startup = script.with_name("qgis_startup.py")
     try:
         subprocess.run(
-            ["pixi", "run", "qgis", "--nologo", "--code", str(script)],
+            ["pixi", "run", "04-qgis", "--nologo", "--code", str(script)],
             env={
                 **os.environ,
                 "PYQGIS_STARTUP": str(startup),

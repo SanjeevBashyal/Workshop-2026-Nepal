@@ -18,7 +18,7 @@
 #
 # The environment goes to DIR/.pixi, the QGIS profile with the mHM plugin to
 # DIR/qgis-profiles, and the pixi tool to ~/.pixi. Start QGIS later with:
-#   cd DIR && pixi run qgis
+#   cd DIR && pixi run 04-qgis
 # The system Python and any system QGIS are not touched.
 # Pixi GUI is also installed if possible; a failure only produces a warning.
 # Works with the bash 3.2 that ships with macOS.
@@ -132,7 +132,7 @@ if pixi global install pixi-gui \
     --channel https://prefix.dev/pixi-gui --channel https://prefix.dev/conda-forge; then
   info "Pixi GUI installed. Start it with: pixi-gui"
 else
-  warn "Pixi GUI could not be installed. Check the errors above (older Linux systems may have an incompatible glibc). Continuing with workshop setup; use pixi run qgis to start QGIS."
+  warn "Pixi GUI could not be installed. Check the errors above (older Linux systems may have an incompatible glibc). Continuing with workshop setup; use pixi run 04-qgis to start QGIS."
 fi
 
 # --- 2. environment -----------------------------------------------------------
@@ -241,7 +241,7 @@ if $CREATE_LAUNCHER; then
 Type=Application
 Name=$APP_NAME
 Comment=QGIS with the mHM plugin from the workshop environment
-Exec=bash -c 'cd "$INSTALL_DIR" && "$PIXI_BIN" run qgis'
+Exec=bash -c 'cd "$INSTALL_DIR" && "$PIXI_BIN" run 04-qgis'
 Icon=${ICON:-qgis}
 Terminal=false
 Categories=Education;Science;Geography;
@@ -256,18 +256,18 @@ EOF
     rm -rf "$APP_PATH"
     # A small AppleScript app that starts QGIS in the background via pixi
     osacompile -o "$APP_PATH" \
-      -e "do shell script \"cd '$INSTALL_DIR' && '$PIXI_BIN' run qgis > /dev/null 2>&1 &\"" \
+      -e "do shell script \"cd '$INSTALL_DIR' && '$PIXI_BIN' run 04-qgis > /dev/null 2>&1 &\"" \
       || fail "Could not create the macOS launcher"
     info "Launcher created: ~/Applications/$APP_NAME.app"
   fi
 fi
 
 if $UPDATE; then
-  info "Update complete. Start QGIS with:  cd \"$INSTALL_DIR\" && pixi run qgis"
+  info "Update complete. Start QGIS with:  cd \"$INSTALL_DIR\" && pixi run 04-qgis"
 else
-  info "Setup complete. Start QGIS with:  cd \"$INSTALL_DIR\" && pixi run qgis"
+  info "Setup complete. Start QGIS with:  cd \"$INSTALL_DIR\" && pixi run 04-qgis"
 fi
 
 if $START; then
-  exec pixi run qgis
+  exec pixi run 04-qgis
 fi
